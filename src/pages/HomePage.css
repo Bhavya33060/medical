@@ -1,0 +1,142 @@
+/* ---------- global resets for proper full-bleed ---------- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* container for the page */
+.home-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* prevent horizontal overflow/white bar */
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- FULL-SCREEN HERO SECTION (clean single definition) ---------- */
+.hero-section {
+  height: 100vh;                 /* full viewport height */
+  width: 100vw;                  /* full viewport width (use vw to ensure full-bleed) */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6%;                 /* inner content padding (keeps left text away from edge) */
+  margin: 0;                     /* ensure no extra margin */
+  background: linear-gradient(to right, #e9f5ff 0%, #cbe8ff 100%);
+  box-sizing: border-box;
+}
+
+/* LEFT SIDE */
+.hero-left {
+  width: 45%;
+  min-width: 320px;
+}
+
+.hero-title {
+  font-size: 3.3rem;
+  font-weight: 800;
+  color: #004a8f;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.highlight {
+  color: #ffbd00;
+}
+
+.hero-sub {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  color: #334;
+  max-width: 520px;
+  line-height: 1.5;
+}
+
+/* RIGHT SIDE */
+.hero-right {
+  width: 55%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 350px;
+}
+
+.hero-img {
+  width: 100%;
+  max-width: 560px;
+  object-fit: contain;
+  display: block;
+}
+
+/* SEARCH BAR */
+.search-wrapper,
+.search-container {
+  margin-top: 22px;
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+}
+
+.search-input,
+.input-group .form-control {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 12px 0 0 12px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-btn,
+.input-group .btn {
+  padding: 14px 22px;
+  border-radius: 0 12px 12px 0;
+  border: none;
+  background: #ffbd00;
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* HELPERS: glass cards & map */
+.glass-card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 22px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.map-box {
+  background: rgba(255,255,255,0.18);
+  height: 320px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(6px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .hero-section {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px;
+    height: auto;
+  }
+  .hero-left, .hero-right {
+    width: 100%;
+  }
+  .hero-right {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-img {
+    max-width: 420px;
+  }
+}

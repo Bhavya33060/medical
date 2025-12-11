@@ -1,0 +1,15 @@
+.med-box {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+}
+
+.med-box:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+}
