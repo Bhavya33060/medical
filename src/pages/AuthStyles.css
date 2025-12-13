@@ -1,6 +1,16 @@
 /* ================================
    GLOBAL
 =================================*/
+.auth-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dfe4ec;
+  padding: 20px;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -334,4 +344,145 @@ body {
 
     background: #dfe4ec; /* your soft bluish background */
     padding: 20px;
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 80px); /* subtract navbar height */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dfe4ec;
+}
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e0e5ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  box-shadow:
+    4px 4px 10px #bec3cf,
+    -4px -4px 10px #ffffff;
+}
+
+.password-toggle svg {
+  width: 22px;
+  height: 22px;
+  stroke: #7a819a;
+}
+
+.eye-closed {
+  display: none;
+}
+
+.show-password .eye-open {
+  display: none;
+}
+
+.show-password .eye-closed {
+  display: block;
+}
+
+/* REMEMBER ME + FORGOT PASSWORD */
+.form-options {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6c7293;
+}
+
+.forgot-password {
+  color: #6c7293;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* DIVIDER */
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 38%;
+  background: #d2d7e0;
+  position: absolute;
+  top: 50%;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider span {
+  color: #6c7293;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* SOCIAL ICONS */
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.social-btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: #e0e5ec;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 6px 6px 14px #bec3cf, -6px -6px 14px #ffffff;
+  cursor: pointer;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px);
+}
+
+.social-btn img {
+  width: 26px;
+  height: 26px;
+}
+
+/* FIX EYE ICON */
+.eye-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.hidden {
+  display: none;
 }

@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { AuthProvider } from "./context/AuthContext";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import Navbar from "./components/Navbar";
@@ -9,6 +11,8 @@ import Register from "./pages/Register";
 
 function App() {
   return (
+    <GoogleOAuthProvider clientId="YOUR_GOOGLE_CLIENT_ID">
+    <AuthProvider>
     <BrowserRouter>
       <Navbar />
 
@@ -18,6 +22,8 @@ function App() {
         <Route path="/register" element={<Register />} />
       </Routes>
     </BrowserRouter>
+    </AuthProvider>
+    </GoogleOAuthProvider>
   );
 }
 

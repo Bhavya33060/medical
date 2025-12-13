@@ -7,10 +7,9 @@ const HomePage = () => {
   return (
     <div className="home-wrapper">
 
-      {/* FULL SCREEN HERO */}
+      {/* HERO SECTION */}
       <section className="hero-section">
 
-        {/* LEFT CONTENT */}
         <div className="hero-left">
           <h1 className="hero-title">
             Find Medicines <br />
@@ -18,68 +17,59 @@ const HomePage = () => {
           </h1>
 
           <p className="hero-sub">
-            Check real-time medicine availability, locate nearby pharmacies,
-            compare prices, and get emergency assistance instantly.
+            Search real-time medicine availability, compare pharmacies, and get quick
+            route directions — all in one place.
           </p>
 
           <SearchBar />
         </div>
 
-        {/* RIGHT IMAGE */}
         <div className="hero-right">
-          <img src={heroImg} className="hero-img" alt="Medical illustration" />
+          <img src={heroImg} className="hero-img" alt="Medical Illustration" />
         </div>
-
       </section>
 
       {/* POPULAR SEARCHES */}
-      <section className="container mt-5">
+      <section className="popular-container">
         <PopularMedicines />
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="how-section container mt-5">
-        <h2 className="text-center mb-4 fw-bold">How It Works</h2>
+      <section className="how-section container">
+        <h2 className="section-title">How It Works</h2>
 
-        <div className="row text-center g-4">
-          <div className="col-md-4">
-            <div className="how-box glass-card">
-              <span className="how-number">1</span>
-              <h5>Search Medicine</h5>
-              <p>Enter any medicine name to check availability around you.</p>
-            </div>
+        <div className="how-grid">
+          <div className="how-card">
+            <span className="how-number">1</span>
+            <h4>Search Medicine</h4>
+            <p>Type a medicine name and instantly check availability near you.</p>
           </div>
 
-          <div className="col-md-4">
-            <div className="how-box glass-card">
-              <span className="how-number">2</span>
-              <h5>View Nearby Pharmacies</h5>
-              <p>Filtered results show stock, distance, price, and expiry.</p>
-            </div>
+          <div className="how-card">
+            <span className="how-number">2</span>
+            <h4>View Nearby Pharmacies</h4>
+            <p>Compare stock, distance, price, and expiry information.</p>
           </div>
 
-          <div className="col-md-4">
-            <div className="how-box glass-card">
-              <span className="how-number">3</span>
-              <h5>Get Route Directions</h5>
-              <p>Open map view and navigate to the nearest pharmacy.</p>
-            </div>
+          <div className="how-card">
+            <span className="how-number">3</span>
+            <h4>Get Route Directions</h4>
+            <p>Open map view and navigate to the nearest pharmacy.</p>
           </div>
         </div>
       </section>
 
       {/* MAP PREVIEW */}
-      <section className="map-preview container mt-5 mb-5">
-        <h2 className="text-center fw-bold">Map Preview</h2>
-        <p className="text-center mb-4">
+      <section className="map-section">
+        <h2 className="section-title">Map Preview</h2>
+        <p className="map-sub">
           See pharmacies near you on an interactive map.
         </p>
 
         <div className="map-box">
-          <div className="map-text">Map will appear here when backend is ready</div>
+          Map will appear here once backend is ready.
         </div>
       </section>
-
     </div>
   );
 };

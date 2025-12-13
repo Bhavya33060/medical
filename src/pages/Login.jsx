@@ -1,5 +1,13 @@
 import { useState } from "react";
-import "./AuthStyles.css";   // use same neumorphism CSS
+import "./AuthStyles.css";
+import { signInWithPopup } from "firebase/auth";
+import {
+  auth,
+  googleProvider,
+  githubProvider,
+  microsoftProvider
+} from "../firebase";
+
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -9,8 +17,48 @@ const Login = () => {
   const [success, setSuccess] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
+  /* ================= GOOGLE LOGIN ================= */
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      console.log("Google User:", result.user);
+      setSuccess(true);
+      setTimeout(() => (window.location.href = "/"), 1200);
+    } catch (error) {
+      console.error("Google Login Error:", error);
+      alert(error.message);
+    }
+  };
+
+  /* ================= GITHUB LOGIN ================= */
+  const handleGitHubLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, githubProvider);
+      console.log("GitHub User:", result.user);
+      setSuccess(true);
+      setTimeout(() => (window.location.href = "/"), 1200);
+    } catch (error) {
+      console.error("GitHub Login Error:", error);
+      alert(error.message);
+    }
+  };
+  const handleMicrosoftLogin = async () => {
+  try {
+    const result = await signInWithPopup(auth, microsoftProvider);
+    console.log("Microsoft User:", result.user);
+    setSuccess(true);
+    setTimeout(() => (window.location.href = "/"), 1200);
+  } catch (error) {
+    console.error("Microsoft Login Error:", error);
+    alert(error.message);
+  }
+};
+
+
+  /* ================= FORM VALIDATION ================= */
   const validate = () => {
     let temp = {};
+
     if (!email) temp.email = "Email is required";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       temp.email = "Enter a valid email";
@@ -23,12 +71,12 @@ const Login = () => {
     return Object.keys(temp).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  /* ================= EMAIL LOGIN (UI ONLY) ================= */
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setLoading(true);
-
     setTimeout(() => {
       setLoading(false);
       setSuccess(true);
@@ -36,107 +84,158 @@ const Login = () => {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
+    <div className="auth-wrapper">
+      <div className="login-container">
+        <div className="login-card">
 
-        {/* SUCCESS MESSAGE */}
-        {success ? (
-          <div className="success-message show">
-            <div className="neu-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <h3>Success!</h3>
-            <p>Redirecting to dashboard...</p>
-          </div>
-        ) : (
-          <>
-            {/* HEADER */}
-            <div className="login-header">
+          {success ? (
+            <div className="success-message show">
               <div className="neu-icon">
-                <div className="icon-inner">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
+                <svg viewBox="0 0 24 24" strokeWidth="3" fill="none">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h3>Success!</h3>
+              <p>Redirecting...</p>
+            </div>
+          ) : (
+            <>
+              <div className="login-header">
+                <div className="neu-icon">
+                  <svg viewBox="0 0 24 24" strokeWidth="2" fill="none">
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                   </svg>
                 </div>
+                <h2>Welcome back</h2>
+                <p>Please sign in to continue</p>
               </div>
-              <h2>Welcome back</h2>
-              <p>Please sign in to continue</p>
-            </div>
 
-            {/* FORM */}
-            <form className="login-form" onSubmit={handleSubmit}>
-              
-              {/* EMAIL */}
-              <div className={`form-group ${errors.email ? "error" : ""}`}>
-                <div className="input-group neu-input">
-                  <input 
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder=" "
-                  />
-                  <label>Email address</label>
-                  <div className="input-icon">
-                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2">
-                      <path d="M4 4h16v16H4z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
+              <form onSubmit={handleSubmit}>
+                {/* EMAIL */}
+                <div className={`form-group ${errors.email ? "error" : ""}`}>
+                  <div className="neu-input">
+                    <input
+                      type="email"
+                      placeholder=" "
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <label>Email address</label>
                   </div>
+                  {errors.email && (
+                    <span className="error-message">{errors.email}</span>
+                  )}
                 </div>
-                {errors.email && <span className="error-message show">{errors.email}</span>}
-              </div>
 
-              {/* PASSWORD */}
-              <div className={`form-group ${errors.password ? "error" : ""}`}>
-                <div className="input-group neu-input password-group">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder=" "
-                  />
-                  <label>Password</label>
+                {/* PASSWORD */}
+                <div className={`form-group ${errors.password ? "error" : ""}`}>
+                  <div className="neu-input password-group">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      placeholder=" "
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <label>Password</label>
+
+                    <button
+                      type="button"
+                      className="password-toggle"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      <svg
+                        className={!showPassword ? "eye-icon" : "hidden"}
+                        viewBox="0 0 24 24"
+                        strokeWidth="2"
+                        fill="none"
+                      >
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+
+                      <svg
+                        className={showPassword ? "eye-icon" : "hidden"}
+                        viewBox="0 0 24 24"
+                        strokeWidth="2"
+                        fill="none"
+                      >
+                        <line x1="1" y1="1" x2="23" y2="23" />
+                      </svg>
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <span className="error-message">{errors.password}</span>
+                  )}
+                </div>
+
+                {/* OPTIONS */}
+                <div className="form-options">
+                  <label className="remember-me">
+                    <input type="checkbox" /> Remember me
+                  </label>
+                  <a href="#" className="forgot-password">
+                    Forgot password?
+                  </a>
+                </div>
+
+                {/* SIGN IN */}
+                <button
+                  type="submit"
+                  className={`neu-button login-btn ${loading ? "loading" : ""}`}
+                >
+                  <span className="btn-text">Sign In</span>
+                  <div className="btn-loader">
+                    <div className="neu-spinner"></div>
+                  </div>
+                </button>
+
+                {/* DIVIDER */}
+                <div className="divider">
+                  <span>OR CONTINUE WITH</span>
+                </div>
+
+                {/* SOCIAL LOGIN */}
+                <div className="social-login">
                   <button
                     type="button"
-                    className={`password-toggle neu-toggle ${showPassword ? "show-password" : ""}`}
-                    onClick={() => setShowPassword(!showPassword)}
+                    className="social-btn"
+                    onClick={handleGoogleLogin}
                   >
-                    <svg className="eye-open" viewBox="0 0 24 24" strokeWidth="2">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-
-                    <svg className="eye-closed" viewBox="0 0 24 24" strokeWidth="2">
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" />
                   </button>
+
+                  <button
+                    type="button"
+                    className="social-btn"
+                    onClick={handleGitHubLogin}
+                  >
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" />
+                  </button>
+
+                 <button
+  type="button"
+  className="social-btn"
+  onClick={handleMicrosoftLogin}
+>
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+    alt="Microsoft"
+  />
+</button>
+
+
                 </div>
-                {errors.password && (
-                  <span className="error-message show">{errors.password}</span>
-                )}
+              </form>
+
+              <div className="signup-link">
+                <p>
+                  Don't have an account? <a href="/register">Sign up</a>
+                </p>
               </div>
-
-              {/* BUTTON */}
-              <button className={`neu-button login-btn ${loading ? "loading" : ""}`}>
-                <span className="btn-text">Sign In</span>
-                <div className="btn-loader">
-                  <div className="neu-spinner"></div>
-                </div>
-              </button>
-
-            </form>
-
-            {/* SIGNUP LINK */}
-            <div className="signup-link">
-              <p>
-                Don't have an account? <a href="/register">Sign up</a>
-              </p>
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
